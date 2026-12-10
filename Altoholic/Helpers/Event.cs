@@ -190,7 +190,7 @@ namespace Altoholic.Helpers
                     character.HasQuest((int)QuestIds.EVENT_MOONFIRE_FAIRE_2025),
                     character.HasQuest((int)QuestIds.EVENT_RISING_2025),
                     character.HasQuest((int)QuestIds.EVENT_ALL_SAINTS_WAKE_2025),
-                    character.HasQuest((int)QuestIds.EVENT_STARLIGHT_2025),
+                    character.HasQuest((int)QuestIds.EVENT_STARLIGHT_CELEBRATION_2025),
                     character.HasQuest((int)QuestIds.EVENT_HEAVENSTURN_2026),
                     character.HasQuest((int)QuestIds.EVENT_VALENTIONE_S_DAY_2026),
                     character.HasQuest((int)QuestIds.EVENT_LITTLE_LADIES_DAY_2026),
@@ -205,6 +205,7 @@ namespace Altoholic.Helpers
                     character.HasQuest((int)QuestIds.EVENT_ALL_SAINTS_WAKE_2026),
                     character.HasQuest((int)QuestIds.EVENT_KEYWARD_BOUND_2026),
                     character.HasQuest((int)QuestIds.EVENT_THE_PATH_INFERNAL_2026),
+                    character.HasQuest((int)QuestIds.EVENT_STARLIGHT_CELEBRATION_2026),
                 ];
                 result.Add(completedQuests);
             }
@@ -219,7 +220,7 @@ namespace Altoholic.Helpers
                 132 => 47863,
                 133 => 50082,
                 134 => 50089,
-                136 or 138 or 139 or 142 => (uint)Currencies.GIL,
+                136 or 138 or 139 or 142 or 145 => (uint)Currencies.GIL,
                 144 => (uint)Currencies.MGP,
                 _ => 0
             };
@@ -576,6 +577,8 @@ namespace Altoholic.Helpers
                     DrawAllLine(currentLocale, globalCache, chars, charactersQuests,
                         $"{Loc.Localize("Event_ThePathInterfal", "The Path Infernal")} (2026)",
                         144);
+                    DrawAllLine(currentLocale, globalCache, chars, charactersQuests, $"{Loc.Localize("Event_Starlight", "Starlight Celebration")} (2026)",
+                        145);
                 }
             }
 
@@ -2279,7 +2282,7 @@ namespace Altoholic.Helpers
                         Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51304, 2000);
                         break;
                     }
-                case 144:
+                case 144: /* The Path Infernal (2026) */
                     {
                         Reward.DrawAllCharsCollectible(currentLocale, globalCache, chars, CharacterCollectible.TripleTriadCard, 405, 200000);
                         Reward.DrawAllCharsCollectible(currentLocale, globalCache, chars, CharacterCollectible.Orchestrion, 636, 20000);
@@ -2294,9 +2297,11 @@ namespace Altoholic.Helpers
                         Reward.DrawAllCharsCollectible(currentLocale, globalCache, chars, CharacterCollectible.Orchestrion, 656, 20000);
                         break;
                     }
-                case 145: /* Starlight? */
+                case 145: /* Starlight (2026) */
                     {
-                        Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51292, 51295);
+                        Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51306, 3000);
+                        Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51307, 2000);
+                        Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51305, 2000);
                         break;
                     }
             }
@@ -2413,6 +2418,7 @@ namespace Altoholic.Helpers
             return msqIndex switch
             {
                 138 => ImGui.CalcTextSize(globalCache.ItemStorage.LoadItem(currentLocale, 50084)?.Name.ToString()).X + 5,
+                145 => ImGui.CalcTextSize(globalCache.ItemStorage.LoadItem(currentLocale, 51306)?.Name.ToString()).X + 5,
                 _ => 270
             };
         }
