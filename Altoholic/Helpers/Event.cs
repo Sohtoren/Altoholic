@@ -2299,6 +2299,7 @@ namespace Altoholic.Helpers
                     }
                 case 145: /* Starlight (2026) */
                     {
+                        Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51295, 8000);
                         Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51306, 3000);
                         Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51307, 2000);
                         Reward.DrawAllCharsItemAcquired(currentLocale, globalCache, chars, 51305, 2000);
