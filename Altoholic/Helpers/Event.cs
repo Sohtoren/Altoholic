@@ -206,6 +206,7 @@ namespace Altoholic.Helpers
                     character.HasQuest((int)QuestIds.EVENT_KEYWARD_BOUND_2026),
                     character.HasQuest((int)QuestIds.EVENT_THE_PATH_INFERNAL_2026),
                     character.HasQuest((int)QuestIds.EVENT_STARLIGHT_CELEBRATION_2026),
+                    character.HasQuest((int)QuestIds.EVENT_HEAVENSTURN_2027),
                 ];
                 result.Add(completedQuests);
             }
@@ -248,7 +249,7 @@ namespace Altoholic.Helpers
             {
                 ImGui.BeginTooltip();
                 ImGui.TextUnformatted(
-                    $"{Loc.Localize("ClickToDisplayRewards", "Click to display rewards")}");
+                    $"{Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")}");
                 ImGui.EndTooltip();
             }
 
@@ -351,7 +352,7 @@ namespace Altoholic.Helpers
             {
                 ImGui.BeginTooltip();
                 ImGui.TextUnformatted(
-                    $"{Loc.Localize("ClickToDisplayRewards", "Click to display rewards")}");
+                    $"{Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")}");
                 ImGui.EndTooltip();
             }
 
@@ -477,7 +478,7 @@ namespace Altoholic.Helpers
             ImGui.TextUnformatted($"** {Loc.Localize("ProgressEventBlundervilleMessage",
                 "For the Blunderville event, the introduction quest is used for completion.")}");
 
-            using var tabBar = ImRaii.TabBar("###progressEvent#Tabs", ImGuiTabBarFlags.Reorderable);
+            using var tabBar = ImRaii.TabBar("###progressEvent#Tabs");
             if (!tabBar.Success) return;
             //Plugin.Log.Debug($"charactersEventQuests: {charactersQuests.Count}");
             /*DrawAllLine(currentLocale, globalCache, chars, charactersQuests, $"{Loc.Localize("Event_Starlight", "Starlight Celebration")} (2010)", 0);
@@ -497,6 +498,54 @@ namespace Altoholic.Helpers
             DrawAllLine(currentLocale, globalCache, chars, charactersQuests, $"{Loc.Localize("Event_MoonfireFaire", "Moonfire Faire")} (2012)", 14);
             DrawAllLine(currentLocale, globalCache, chars, charactersQuests, $"{Loc.Localize("Event_FoundationDay", "Foundation Day")} (2012)", 15);
             DrawAllLine(currentLocale, globalCache, chars, charactersQuests, $"{Loc.Localize("Event_MoonfireFaire", "Moonfire Faire")} (2013)", 16);*/
+
+            using (var progressEvent2027Tab = ImRaii.TabItem("2027###progressEvent#Tabs#2027"))
+            {
+                if (progressEvent2027Tab.Success)
+                {
+                    using var charactersEventTable = ImRaii.Table(
+                        $"###CharactersProgress#All#Event#2027#Table",
+                        chars.Count + 1,
+                        ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInner |
+                        ImGuiTableFlags.ScrollX, new Vector2(-1, 335));
+                    if (!charactersEventTable) return;
+
+                    ImGui.TableSetupColumn($"###CharactersProgress#All#Event#2027#Name",
+                        ImGuiTableColumnFlags.WidthFixed, 260);
+                    foreach (Character c in chars)
+                    {
+                        ImGui.TableSetupColumn($"###CharactersProgress#All#Event#2027#{c.CharacterId}",
+                            ImGuiTableColumnFlags.WidthFixed, 20);
+                    }
+
+                    ImGui.TableNextRow();
+                    ImGui.TableSetColumnIndex(0);
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
+                    if (ImGui.IsItemHovered())
+                    {
+                        ImGui.BeginTooltip();
+                        ImGui.TextUnformatted(globalCache.AddonStorage.LoadAddonString(currentLocale, 665));
+                        ImGui.EndTooltip();
+                    }
+
+                    foreach (Character currChar in chars)
+                    {
+                        ImGui.TableNextColumn();
+                        ImGui.TextUnformatted($"{currChar.FirstName[0]}.{currChar.LastName[0]}");
+                        if (ImGui.IsItemHovered())
+                        {
+                            ImGui.BeginTooltip();
+                            ImGui.TextUnformatted(
+                                $"{currChar.FirstName} {currChar.LastName}{(char)SeIconChar.CrossWorld}{currChar.HomeWorld}");
+                            ImGui.EndTooltip();
+                        }
+                    }
+
+                    DrawAllLine(currentLocale, globalCache, chars, charactersQuests,
+                        $"{Loc.Localize("Event_Heavensturn", "Heavensturn")} (2027)",
+                        146);
+                }
+            }
 
             using (var progressEvent2026Tab = ImRaii.TabItem("2026###progressEvent#Tabs#2026"))
             {
@@ -519,7 +568,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -603,7 +652,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -673,7 +722,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -752,7 +801,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -821,7 +870,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -893,7 +942,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -959,7 +1008,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -1029,7 +1078,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -1098,7 +1147,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -1168,7 +1217,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
@@ -1244,7 +1293,7 @@ namespace Altoholic.Helpers
 
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display rewards")})");
+                    ImGui.TextUnformatted($"{globalCache.AddonStorage.LoadAddonString(currentLocale, 1898)} ({Loc.Localize("ClickToDisplayRewards", "Click to display optional rewards")})");
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
